@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: axfinbank
+  labels:
+    app.kubernetes.io/part-of: axfinbank
+    # Prevents arbitrary external ingress — only the gateway has an Ingress object.
+    pod-security.kubernetes.io/enforce: restricted

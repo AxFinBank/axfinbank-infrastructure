@@ -1,0 +1,25 @@
+# External ingress for the gateway only. No other service is externally reachable.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: axfinbank-api-gateway
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - {{ .Values.global.externalHost | default "api.axfinbank.local" }}
+      secretName: axfinbank-tls
+  rules:
+    - host: {{ .Values.global.externalHost | default "api.axfinbank.local" }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: axfinbank-api-gateway
+                port:
+                  number: 80

@@ -1,0 +1,29 @@
+# Dev overrides. Smaller replica counts, debug logging, no HPA.
+global:
+  externalHost: api.dev.axfinbank.local
+
+ledger:
+  replicaCount: 1
+  autoscaling: { enabled: false }
+  env:
+    SPRING_PROFILES_ACTIVE: dev
+    LOGGING_LEVEL_GR_ALEXC_AXFINBANK_CBS_LEDGER: DEBUG
+
+accounts:
+  replicaCount: 1
+  autoscaling: { enabled: false }
+  env:
+    SPRING_PROFILES_ACTIVE: dev
+    AXFINBANK_CBS_ACCOUNTS_LEDGER_BASE_URL: http://axfinbank-cbs-ledger
+
+transactions:
+  replicaCount: 1
+  autoscaling: { enabled: false }
+  env:
+    SPRING_PROFILES_ACTIVE: dev
+    AXFINBANK_CBS_TRANSACTIONS_ACCOUNTS_BASE_URL: http://axfinbank-cbs-accounts
+    AXFINBANK_CBS_TRANSACTIONS_LEDGER_BASE_URL: http://axfinbank-cbs-ledger
+
+gateway:
+  replicaCount: 1
+  autoscaling: { enabled: false }

@@ -1,0 +1,65 @@
+# Shared defaults for all four services. Each alias overrides serviceName,
+# image, port, env — everything else inherits from the sub-chart's values.yaml.
+
+ledger:
+  serviceName: axfinbank-cbs-ledger
+  servicePort: 8081
+  image:
+    repository: axfinbank/cbs-ledger
+    tag: "0.1.0"
+  env:
+    SPRING_PROFILES_ACTIVE: prod
+  envFromSecret:
+    AXFINBANK_CBS_LEDGER_DB_URL:      {name: axfinbank-cbs-ledger-db,    key: url}
+    AXFINBANK_CBS_LEDGER_DB_USER:     {name: axfinbank-cbs-ledger-db,    key: user}
+    AXFINBANK_CBS_LEDGER_DB_PASSWORD: {name: axfinbank-cbs-ledger-db,    key: password}
+    AXFINBANK_KAFKA_BOOTSTRAP_SERVERS: {name: axfinbank-kafka, key: bootstrap}
+
+accounts:
+  serviceName: axfinbank-cbs-accounts
+  servicePort: 8082
+  image:
+    repository: axfinbank/cbs-accounts
+    tag: "0.1.0"
+  env:
+    SPRING_PROFILES_ACTIVE: prod
+    AXFINBANK_CBS_ACCOUNTS_LEDGER_BASE_URL: http://axfinbank-cbs-ledger
+  envFromSecret:
+    AXFINBANK_CBS_ACCOUNTS_DB_URL:      {name: axfinbank-cbs-accounts-db, key: url}
+    AXFINBANK_CBS_ACCOUNTS_DB_USER:     {name: axfinbank-cbs-accounts-db, key: user}
+    AXFINBANK_CBS_ACCOUNTS_DB_PASSWORD: {name: axfinbank-cbs-accounts-db, key: password}
+
+transactions:
+  serviceName: axfinbank-cbs-transactions
+  servicePort: 8083
+  image:
+    repository: axfinbank/cbs-transactions
+    tag: "0.1.0"
+  env:
+    SPRING_PROFILES_ACTIVE: prod
+    AXFINBANK_CBS_TRANSACTIONS_ACCOUNTS_BASE_URL: http://axfinbank-cbs-accounts
+    AXFINBANK_CBS_TRANSACTIONS_LEDGER_BASE_URL: http://axfinbank-cbs-ledger
+  envFromSecret:
+    AXFINBANK_CBS_TRANSACTIONS_DB_URL:      {name: axfinbank-cbs-transactions-db, key: url}
+    AXFINBANK_CBS_TRANSACTIONS_DB_USER:     {name: axfinbank-cbs-transactions-db, key: user}
+    AXFINBANK_CBS_TRANSACTIONS_DB_PASSWORD: {name: axfinbank-cbs-transactions-db, key: password}
+    AXFINBANK_REDIS_HOST:               {name: axfinbank-redis,           key: host}
+    AXFINBANK_KAFKA_BOOTSTRAP_SERVERS:  {name: axfinbank-kafka,            key: bootstrap}
+
+gateway:
+  serviceName: axfinbank-api-gateway
+  servicePort: 8090
+  image:
+    repository: axfinbank/api-gateway
+    tag: "0.1.0"
+  env:
+    SPRING_PROFILES_ACTIVE: prod
+  envFromSecret:
+    AXFINBANK_KEYCLOAK_ISSUER_URI: {name: axfinbank-keycloak, key: issuer-uri}
+    AXFINBANK_REDIS_HOST:          {name: axfinbank-redis,    key: host}
+  # Gateway is the only service exposed externally — override here.
+  autoscaling:
+    enabled: true
+    minReplicas: 3
+    maxReplicas: 10
+    targetCPUUtilizationPercentage: 60

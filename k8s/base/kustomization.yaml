@@ -1,0 +1,12 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - namespace.yaml
+  - networkpolicy-default-deny.yaml
+  - networkpolicy-services.yaml
+
+# Actual service manifests are rendered by Helm in argocd/applications.
+# This Kustomize base only contains cluster-level primitives (namespace + netpols).
+commonLabels:
+  app.kubernetes.io/part-of: axfinbank

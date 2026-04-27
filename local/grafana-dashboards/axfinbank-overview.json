@@ -1,0 +1,37 @@
+{
+  "title": "AxFinBank Overview",
+  "uid": "axfinbank-overview",
+  "schemaVersion": 38,
+  "timezone": "browser",
+  "panels": [
+    {
+      "type": "stat",
+      "title": "HTTP 5xx rate (gateway)",
+      "targets": [
+        {
+          "expr": "sum(rate(http_server_requests_seconds_count{job=\"axfinbank-api-gateway\",status=~\"5..\"}[1m]))"
+        }
+      ],
+      "gridPos": {"h": 6, "w": 6, "x": 0, "y": 0}
+    },
+    {
+      "type": "timeseries",
+      "title": "Transactions per second (settled)",
+      "targets": [
+        {
+          "expr": "sum(rate(axfinbank_cbs_transactions_settled_total[1m]))"
+        }
+      ],
+      "gridPos": {"h": 8, "w": 12, "x": 6, "y": 0}
+    },
+    {
+      "type": "timeseries",
+      "title": "Outbox lag (unpublished rows)",
+      "targets": [
+        {"expr": "axfinbank_cbs_ledger_outbox_unpublished"},
+        {"expr": "axfinbank_cbs_transactions_outbox_unpublished"}
+      ],
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8}
+    }
+  ]
+}

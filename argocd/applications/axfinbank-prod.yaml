@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: axfinbank-prod
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/your-org/axfinbank-infrastructure.git
+    targetRevision: main
+    path: helm/umbrella
+    helm:
+      valueFiles: [values.yaml, values-prod.yaml]
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: axfinbank-prod
+  syncPolicy:
+    # Prod is manual — humans approve the sync in the ArgoCD UI after review.
+    automated: null

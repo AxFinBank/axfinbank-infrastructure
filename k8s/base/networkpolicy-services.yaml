@@ -1,0 +1,69 @@
+# ledger can only be reached by accounts + transactions
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: axfinbank-cbs-ledger-ingress
+  namespace: axfinbank
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: axfinbank-cbs-ledger
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: axfinbank-cbs-accounts
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: axfinbank-cbs-transactions
+---
+# accounts can be reached by transactions + gateway
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: axfinbank-cbs-accounts-ingress
+  namespace: axfinbank
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: axfinbank-cbs-accounts
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: axfinbank-cbs-transactions
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: axfinbank-api-gateway
+---
+# transactions reached only by gateway
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: axfinbank-cbs-transactions-ingress
+  namespace: axfinbank
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: axfinbank-cbs-transactions
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: axfinbank-api-gateway
+---
+# gateway is open to the ingress controller namespace
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: axfinbank-api-gateway-ingress
+  namespace: axfinbank
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: axfinbank-api-gateway
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: ingress-nginx

@@ -1,0 +1,24 @@
+apiVersion: v2
+name: axfinbank
+description: Umbrella chart deploying all AxFinBank Phase 1 services.
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+
+dependencies:
+  - name: axfinbank-service
+    alias: ledger
+    version: 0.1.0
+    repository: "file://../axfinbank-service"
+  - name: axfinbank-service
+    alias: accounts
+    version: 0.1.0
+    repository: "file://../axfinbank-service"
+  - name: axfinbank-service
+    alias: transactions
+    version: 0.1.0
+    repository: "file://../axfinbank-service"
+  - name: axfinbank-service
+    alias: gateway
+    version: 0.1.0
+    repository: "file://../axfinbank-service"

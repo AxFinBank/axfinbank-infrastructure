@@ -1,0 +1,10 @@
+# Default-deny ingress for the namespace. Individual services open specific
+# paths via per-service NetworkPolicies (see base/networkpolicy-gateway.yaml).
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-ingress
+  namespace: axfinbank
+spec:
+  podSelector: {}
+  policyTypes: [Ingress]

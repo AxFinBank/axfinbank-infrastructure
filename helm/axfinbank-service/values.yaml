@@ -1,0 +1,60 @@
+# Default values for the generic axfinbank-service chart.
+# Every service supplies a values override (see helm/umbrella/values-*.yaml).
+
+# Service identity ----------------------------------------------------------
+serviceName: axfinbank-service      # overridden per-service (axfinbank-cbs-ledger, ...)
+servicePort: 8080                   # container + service port
+prometheusPath: /actuator/prometheus
+
+image:
+  repository: axfinbank/service
+  tag: "0.1.0"
+  pullPolicy: IfNotPresent
+
+replicaCount: 2
+
+# Resources -----------------------------------------------------------------
+resources:
+  requests:
+    cpu: 250m
+    memory: 512Mi
+  limits:
+    cpu: 1000m
+    memory: 1Gi
+
+# Probes --------------------------------------------------------------------
+probes:
+  liveness:
+    path: /actuator/health/liveness
+    initialDelaySeconds: 30
+    periodSeconds: 10
+  readiness:
+    path: /actuator/health/readiness
+    initialDelaySeconds: 10
+    periodSeconds: 5
+
+# Env vars ------------------------------------------------------------------
+# plain env vars
+env: {}
+# secrets pulled from kubernetes Secret refs (name/key)
+envFromSecret: {}
+
+# Autoscaling ---------------------------------------------------------------
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPUUtilizationPercentage: 70
+
+# PodDisruptionBudget -------------------------------------------------------
+pdb:
+  enabled: true
+  minAvailable: 1
+
+# ServiceMonitor (Prometheus Operator) -------------------------------------
+serviceMonitor:
+  enabled: true
+  interval: 15s
+
+# Extra labels merged into every resource ----------------------------------
+extraLabels: {}

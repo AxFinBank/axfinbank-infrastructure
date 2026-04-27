@@ -1,0 +1,49 @@
+# IDEs
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Terraform
+**/.terraform/
+**/.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+!*.tfvars.example
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Helm
+**/charts/*.tgz
+**/charts/*/charts/
+**/Chart.lock
+**/requirements.lock
+
+# Kubernetes / kustomize
+kubeconfig
+*.kubeconfig
+
+# Secrets — never commit
+*.pem
+*.key
+*.crt
+secrets/
+.env
+.env.*
+!.env.example
+
+# Docker / local stack volumes
+local/docker-compose/data/
+local/docker-compose/volumes/

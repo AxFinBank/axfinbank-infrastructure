@@ -1,0 +1,37 @@
+{
+  "realm": "axfinbank",
+  "enabled": true,
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "clients": [
+    {
+      "clientId": "axfinbank-web",
+      "publicClient": true,
+      "directAccessGrantsEnabled": true,
+      "standardFlowEnabled": true,
+      "redirectUris": ["*"],
+      "webOrigins": ["*"]
+    }
+  ],
+  "users": [
+    {
+      "username": "alice",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Alice",
+      "lastName": "Tester",
+      "credentials": [{"type": "password", "value": "alice", "temporary": false}],
+      "attributes": {
+        "customer_id": ["11111111-1111-1111-1111-111111111111"]
+      },
+      "realmRoles": ["CUSTOMER"]
+    }
+  ],
+  "roles": {
+    "realm": [
+      {"name": "CUSTOMER"},
+      {"name": "OPS"},
+      {"name": "ADMIN"}
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+apiVersion: v2
+name: axfinbank-service
+description: Generic Helm chart for AxFinBank Spring Boot services (ledger, accounts, transactions, api-gateway).
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+maintainers:
+  - name: AxFinBank Platform
+    email: platform@alexc.gr
